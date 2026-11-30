@@ -2,7 +2,5 @@ fastapi
 uvicorn[standard]
 pydantic
 pytest
-sqlalchemy
-pymysql
-alembic
+pymongo
 python-dotenv

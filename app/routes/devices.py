@@ -1,12 +1,10 @@
-import os
-
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
 
 from app.models import AlertResponse, DeviceCreate, DeviceResponse, StatusUpdate
-from app.db.session import get_db
+from app.config import REPOSITORY_BACKEND
+from app.db.mongo import get_db
 from app.repositories.device_repository import InMemoryDeviceRepository
-from app.repositories.mysql_device_repository import MySqlDeviceRepository
+from app.repositories.mongo_device_repository import MongoDeviceRepository
 from app.services.device_service import (
     DeviceAlreadyExistsError,
     DeviceNotFoundError,
@@ -17,9 +15,9 @@ router = APIRouter()
 memory_repository = InMemoryDeviceRepository()
 
 
-def get_repository(db: Session = Depends(get_db)):
-    if os.getenv("REPOSITORY_BACKEND", "memory").lower() == "mysql":
-        return MySqlDeviceRepository(db)
+def get_repository():
+    if REPOSITORY_BACKEND == "mongo":
+        return MongoDeviceRepository(get_db())
     return memory_repository
 
 
@@ -31,9 +29,7 @@ def get_service(repository=Depends(get_repository)) -> DeviceService:
     "/devices",
     response_model=DeviceResponse,
     status_code=201,
-    responses={
-        409: {"description": "A device with the supplied device_id already exists"}
-    },
+    responses={409: {"description": "A device with the supplied device_id already exists"}},
 )
 def register_device(payload: DeviceCreate, service: DeviceService = Depends(get_service)) -> DeviceResponse:
     try:

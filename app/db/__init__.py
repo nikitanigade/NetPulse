@@ -1,1 +1,1 @@
-"""Database configuration and SQLAlchemy models."""
+"""MongoDB configuration and collection helpers."""
