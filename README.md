@@ -1,8 +1,8 @@
-# NetPulse
+# NetPulse Full-Stack
+
+A monorepo containing the FastAPI backend and React + Vite frontend.
 
 ## Run locally
-
-Run the API commands from the project root. This project has no `backend/` directory.
 
 **Terminal 1: Backend**
 
