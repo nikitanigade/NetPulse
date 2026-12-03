@@ -4,3 +4,13 @@ pydantic
 pytest
 pymongo
 python-dotenv
+sqlalchemy[asyncio]
+aiosqlite
+
+# Optional: Async database drivers
+# For MySQL 8.0+: pip install aiomysql cryptography
+# For PostgreSQL: pip install asyncpg
+# aiomysql = async MySQL driver
+# asyncpg = async PostgreSQL driver (recommended for Postgres)
+# cryptography = required for MySQL 8.0+ caching_sha2_password auth
+
